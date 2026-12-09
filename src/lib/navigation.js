@@ -9,7 +9,7 @@ export const navigationLinks = [
 export const navigationOffset = -80;
 
 export const availabilityLink = {
-  href: "/Ramy_Bezriche_CV.pdf",
+  href: `${import.meta.env.BASE_URL}Ramy_Bezriche_CV.pdf`,
   label: "Télécharger mon CV",
 };
 

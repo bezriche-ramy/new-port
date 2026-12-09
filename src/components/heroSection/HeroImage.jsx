@@ -22,7 +22,7 @@ const HeroImage = () => {
         {/* Profile image container */}
         <div className="relative z-10 w-full h-full">
           <img
-            src="/ICONR.png"
+            src={`${import.meta.env.BASE_URL}ICONR.png`}
             alt="Profile"
             className="w-full h-full object-cover mix-blend-luminosity"
           />

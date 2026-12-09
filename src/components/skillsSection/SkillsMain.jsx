@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "../../lib/gsap";
-import SkillLab from "./SkillLab";
 import { domains, skillsData } from "./skillsData";
 
 const SkillsMain = () => {
@@ -10,7 +9,6 @@ const SkillsMain = () => {
   const tickerTopRef = useRef(null);
   const tickerBottomRef = useRef(null);
   const domainRefs = useRef([]);
-  const labRef = useRef(null);
   const glowRef = useRef(null);
 
   useEffect(() => {
@@ -51,24 +49,6 @@ const SkillsMain = () => {
               trigger: domainsList[0],
               start: "top 80%",
               toggleActions: "play reverse play reverse",
-            },
-          }
-        );
-      }
-
-      if (labRef.current) {
-        gsap.fromTo(
-          labRef.current,
-          { y: 48, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: labRef.current,
-              start: "top 80%",
-              once: true,
             },
           }
         );
@@ -240,10 +220,6 @@ const SkillsMain = () => {
             </div>
           ))}
         </div>
-      </div>
-
-      <div ref={labRef} className="section-padding-sm max-container pt-0">
-        <SkillLab skills={skillsData} domains={domains} />
       </div>
     </section>
   );
