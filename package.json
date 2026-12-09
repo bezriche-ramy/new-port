@@ -2,7 +2,7 @@
   "name": "newport",
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://bezriche-ramy.github.io/new-port/",
+  "homepage": "https://bezriche-ramy.vercel.app/",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
