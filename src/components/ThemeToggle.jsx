@@ -25,9 +25,9 @@ const ThemeToggle = () => {
       type="button"
       onClick={handleThemeToggle}
       className="theme-toggle-btn"
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={isDark ? "Passer en mode clair" : "Passer en mode sombre"}
       aria-pressed={isDark}
-      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      title={isDark ? "Passer en mode clair" : "Passer en mode sombre"}
     >
       {isDark ? (
         <BsSun className="h-4 w-4" />

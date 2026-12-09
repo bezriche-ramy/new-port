@@ -11,84 +11,88 @@ const ASCII_LOGO = `
 
 const commands = {
   help: () => [
-    "Available commands:",
+    "Commandes disponibles :",
     "",
-    "  whoami      - Designer profile",
-    "  services    - What I help with",
-    "  results     - Problems I solve",
-    "  projects    - Business-facing work",
-    "  contact     - Start a conversation",
-    "  clear       - Clear terminal",
-    "  secret      - Hidden note",
-    "  matrix      - Visual easter egg",
+    "  whoami      - Qui suis-je ?",
+    "  formation   - Mes études",
+    "  stack       - Mes technologies",
+    "  projects    - Mes projets",
+    "  contact     - Me contacter",
+    "  clear       - Effacer le terminal",
+    "  secret      - Une petite note",
+    "  matrix      - Easter egg visuel",
   ],
   whoami: () => [
     "Ramy Bezriche",
     "------------------------------",
-    "UX/UI designer and frontend partner",
-    "based in Algiers, Algeria.",
+    "Élève ingénieur en informatique (cybersécurité)",
+    "et développeur web full stack, basé à Alger.",
     "",
-    "I help businesses simplify their message,",
-    "reduce friction, and ship cleaner digital experiences.",
+    "Freelance pour des clients en France depuis 2025.",
+    "Objectif : un master en génie logiciel en France.",
   ],
-  services: () => [
-    "How I help",
+  formation: () => [
+    "Formation",
     "------------------------------",
-    "Website redesigns for service businesses",
-    "Landing pages with stronger clarity and trust",
-    "Dashboard and booking flow UX improvements",
-    "UI systems that are consistent and easier to scale",
+    "2022-2027  Ingénieur d'État en informatique, USTHB",
+    "           Spécialité : cybersécurité",
+    "2022       Baccalauréat sciences expérimentales",
+    "           Mention Très bien (16,12/20)",
   ],
-  results: () => [
-    "Problems I solve",
+  stack: () => [
+    "Technologies",
     "------------------------------",
-    "Visitors do not understand the offer fast enough",
-    "The interface looks dated or hard to trust",
-    "Mobile layouts feel weak or lose conversions",
-    "The team needs design quality plus implementation",
+    "Web       -> Next.js, React, TypeScript, Tailwind",
+    "Back-end  -> NestJS, Prisma, BullMQ, Centrifugo",
+    "Données   -> PostgreSQL, MongoDB, MySQL, MinIO",
+    "DevOps    -> Docker, CI/CD, Linux, Git",
+    "Tests     -> Vitest, Playwright, ESLint",
   ],
   projects: () => [
-    "Business-focused projects",
+    "Projets",
     "------------------------------",
-    "01 -> VAMOS         Travel agency booking experience",
-    "02 -> Mehdi Doctor  Clinic workflow and appointment UX",
-    "03 -> EcoWebDZ      Conversion-focused business landing pages",
-    "04 -> Tawba         Content-rich product experience and theming",
+    "01 -> WeLink        Gestion de projets (stage)",
+    "02 -> ELEV8         Coaching sportif (freelance)",
+    "03 -> UMEL Couture  Réservation et atelier",
+    "04 -> VAMOS         Agences de voyage",
+    "05 -> KPI Analyzer  Indicateurs télécom",
+    "06 -> CryptDecrypt  Chiffrement",
+    "07 -> Cloud Lab     Test d'intrusion",
+    "08 -> Compiler      Flex / Bison",
   ],
   contact: () => [
-    "Start a project",
+    "Me contacter",
     "------------------------------",
-    "Email    -> ramybezriche@gmail.com",
+    "E-mail   -> ramybezriche@gmail.com",
     "LinkedIn -> linkedin.com/in/ramy-bezriche",
-    "Phone    -> +213 552 173 451",
+    "Tél.     -> +213 552 173 451",
     "",
-    "Or scroll down to the contact section.",
+    "Ou descendez jusqu'à la section contact.",
   ],
   neofetch: () => [
     ...ASCII_LOGO.trim().split("\n"),
     "  ramy@portfolio",
     "  -----------------",
-    "  Focus   -> UX/UI for businesses",
-    "  Build   -> React, Next.js, Tailwind",
-    "  Style   -> Clear, modern, conversion aware",
-    "  Value   -> Design plus implementation",
+    "  École   -> USTHB, promo 2027",
+    "  Stack   -> React, NestJS, Docker",
+    "  Langues -> Arabe, Français B2, Anglais C1",
+    "  Cap     -> Master génie logiciel en France",
   ],
   secret: () => [
     "+--------------------------------+",
-    "| Great interfaces do one thing: |",
-    "| they make the next step feel   |",
-    "| obvious.                       |",
+    "| Un bon logiciel rend l'étape   |",
+    "| suivante évidente.             |",
     "+--------------------------------+",
   ],
   clear: () => [],
   matrix: () => {
     window.dispatchEvent(new CustomEvent("activate-matrix"));
-    return ["Entering the matrix...", "Wake up, Neo..."];
+    return ["Entrée dans la matrice...", "Réveille-toi, Neo..."];
   },
 };
 
 const INITIAL_LINES = [
-  { type: "system", text: "Welcome to ramy@portfolio - Type 'help' to explore." },
+  { type: "system", text: "Bienvenue ! Tapez 'help' pour explorer." },
   { type: "system", text: "" },
 ];
 
@@ -143,7 +147,7 @@ const HeroTerminal = () => {
     } else {
       newLines.push({
         type: "error",
-        text: `command not found: ${trimmed}. Type 'help' for available commands.`,
+        text: `commande introuvable : ${trimmed}. Tapez 'help' pour voir les commandes.`,
       });
     }
 
@@ -238,7 +242,7 @@ const HeroTerminal = () => {
             <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
           </div>
           <span className="ml-2 text-[10px] tracking-wide text-text-tertiary">
-            ramy@portfolio:client-proof
+            ramy@portfolio:~
           </span>
         </div>
 
@@ -286,7 +290,7 @@ const HeroTerminal = () => {
       </div>
 
       <p className="mt-3 text-center text-[10px] tracking-wider text-text-tertiary">
-        Try: help, whoami, services, results
+        Essayez : help, whoami, formation, projects
       </p>
     </div>
   );

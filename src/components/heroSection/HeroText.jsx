@@ -5,10 +5,10 @@ import MagneticButton from "../MagneticButton";
 import { scrollToSection } from "../../lib/scroll";
 
 const roles = [
-  "UX/UI Designer for Business Owners",
-  "Conversion-Focused Website Partner",
-  "Product Designer Who Ships",
-  "Interface Designer for Growth Teams",
+  "Élève ingénieur en informatique (cybersécurité)",
+  "Développeur web full stack",
+  "Freelance pour des clients en France",
+  "Futur étudiant en master génie logiciel",
 ];
 
 const HeroText = () => {
@@ -132,9 +132,10 @@ const HeroText = () => {
       </h1>
 
       <p className="hero-reveal mt-8 max-w-2xl text-base leading-relaxed text-text-secondary md:mt-12 md:text-lg">
-        I design clear websites and product interfaces that help business owners
-        explain their value faster, build trust quickly, and turn more visitors
-        into qualified conversations.
+        Étudiant en cinquième année d&apos;ingénieur d&apos;État en informatique à
+        l&apos;USTHB (Alger). Je crée des applications web utiles, de l&apos;idée
+        jusqu&apos;à la mise en ligne, et je travaille en freelance pour des clients
+        en France.
       </p>
 
       <div className="hero-reveal mt-10 flex flex-col gap-4 sm:flex-row">
@@ -145,7 +146,7 @@ const HeroText = () => {
             onClick={() => scrollToSection("projects", { offset: -80 })}
             data-cursor="magnetic"
           >
-            See Client Work
+            Voir mes projets
             <BsArrowRight className="text-lg" />
           </button>
         </MagneticButton>
@@ -157,18 +158,18 @@ const HeroText = () => {
             onClick={() => scrollToSection("contact", { offset: -80 })}
             data-cursor="magnetic"
           >
-            Discuss Your Project
+            Me contacter
             <BsSend className="text-lg" />
           </button>
         </MagneticButton>
       </div>
 
       <div className="hero-reveal mt-16 flex flex-wrap items-center gap-5 text-xs uppercase tracking-widest text-text-tertiary md:gap-8">
-        <span>Business-first UX/UI</span>
+        <span>USTHB · Promo 2027</span>
         <span className="h-[1px] w-10 bg-border-medium" />
-        <span>White background ready</span>
+        <span>React · NestJS · Docker</span>
         <span className="hidden h-[1px] w-10 bg-border-medium sm:block" />
-        <span className="hidden sm:inline">Design plus frontend delivery</span>
+        <span className="hidden sm:inline">Français B2 · Anglais C1</span>
       </div>
     </div>
   );

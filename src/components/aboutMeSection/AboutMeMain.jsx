@@ -6,18 +6,18 @@ import { scrollToSection } from "../../lib/scroll";
 const detailBlocks = [
   {
     num: "01",
-    title: "What I fix",
-    text: "Confusing websites, weak first impressions, and interfaces that make customers work too hard to understand the offer.",
+    title: "Formation",
+    text: "Ingénieur d'État en informatique à l'USTHB, Alger (2022 – 2027, spécialité cybersécurité). Baccalauréat sciences expérimentales, mention Très bien (16,12/20), 2022.",
   },
   {
     num: "02",
-    title: "How I work",
-    text: "I turn business goals into structure, messaging, polished UI, and implementation-ready screens that feel intentional.",
+    title: "Langues",
+    text: "Arabe : langue maternelle. Français : B2 (TCF, score 467/699). Anglais : C1.",
   },
   {
     num: "03",
-    title: "What you get",
-    text: "A calmer, more credible product experience that helps people trust the business faster and move toward action.",
+    title: "Engagement",
+    text: "Communication, logistique et relations extérieures au GDG Algeria (ESI Alger) depuis 2024. Membre du département développement de Shellmates.",
   },
 ];
 
@@ -162,7 +162,7 @@ const AboutMeMain = () => {
     return () => ctx.revert();
   }, []);
 
-  const headingWords = "Design that makes businesses easier to trust".split(" ");
+  const headingWords = "Élève ingénieur et développeur web full stack".split(" ");
 
   return (
     <section id="about" ref={sectionRef} className="relative overflow-hidden">
@@ -218,7 +218,7 @@ const AboutMeMain = () => {
           }}
           className="mb-12 flex items-center gap-4"
         >
-          <span className="text-label">About</span>
+          <span className="text-label">À propos</span>
           <div className="h-[1px] flex-1 bg-border-subtle" />
         </div>
 
@@ -247,9 +247,12 @@ const AboutMeMain = () => {
               }}
               className="mt-8 max-w-xl text-base leading-relaxed text-text-secondary md:text-lg"
             >
-              I help founders and service teams turn complex offers into calm,
-              credible interfaces that guide people toward the next step with less
-              friction.
+              Étudiant en cinquième année d&apos;ingénieur d&apos;État en informatique à
+              l&apos;USTHB, diplôme prévu en 2027. J&apos;aime créer des applications
+              utiles, de l&apos;idée jusqu&apos;à la mise en ligne. Depuis septembre 2025,
+              je travaille en freelance pour des clients en France, et j&apos;ai fait un
+              stage de cinq mois chez Shams Djazair ainsi qu&apos;un stage chez Djezzy.
+              Je suis sérieux et j&apos;aime travailler en équipe.
             </p>
 
             <div
@@ -260,7 +263,7 @@ const AboutMeMain = () => {
             >
               <span className="h-2 w-2 rounded-full bg-accent" />
               <span className="font-code text-[10px] uppercase tracking-[0.32em] text-text-secondary">
-                UX/UI for clarity and conversion
+                Objectif : master en génie logiciel en France
               </span>
             </div>
 
@@ -275,7 +278,7 @@ const AboutMeMain = () => {
                 data-cursor="magnetic"
               >
                 <span className="h-[1px] w-8 bg-accent" />
-                See Business Proof
+                Voir mes projets
               </button>
             </MagneticButton>
           </div>

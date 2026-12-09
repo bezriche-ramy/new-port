@@ -34,10 +34,10 @@ const FooterMain = () => {
 
         <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <p className="text-xs text-text-tertiary">
-            &copy; 2026 Ramy Bezriche. All rights reserved.
+            &copy; 2026 Ramy Bezriche. Tous droits réservés.
           </p>
           <ScrambleText
-            text="Built for clarity and conversion."
+            text="Conçu et développé à Alger."
             className="text-xs text-text-tertiary cursor-default"
           />
         </div>

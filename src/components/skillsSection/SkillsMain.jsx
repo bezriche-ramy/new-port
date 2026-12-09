@@ -149,18 +149,18 @@ const SkillsMain = () => {
 
       <div className="section-padding max-container relative z-10">
         <div className="mb-12 flex items-center gap-4">
-          <span className="text-label">Skills</span>
+          <span className="text-label">Compétences</span>
           <div className="h-[1px] flex-1 bg-border-subtle" />
         </div>
 
         <div ref={introShellRef}>
           <div ref={headingRef}>
             <h2 className="max-w-3xl text-display font-display text-text-primary">
-              Design + Delivery Toolkit
+              Ma boîte à outils technique
             </h2>
             <p className="mt-4 max-w-xl text-text-secondary">
-              The blend of UX thinking, frontend craft, and implementation
-              support I use to turn business goals into working products.
+              Les technologies que j&apos;utilise en stage et en freelance pour
+              concevoir, développer, tester et mettre en ligne des applications web.
             </p>
           </div>
         </div>

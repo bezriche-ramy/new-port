@@ -8,16 +8,18 @@ const AUTO_FILL_LIMIT = 5;
 const MAX_TOKEN_COUNT = 120;
 
 const DOMAIN_KEYWORDS = {
-  Frontend: ["ui", "landing", "responsive", "dashboard", "animation"],
-  "Product Design": ["ux", "ui", "conversion", "journey", "clarity"],
-  Backend: ["api", "server", "database", "auth", "performance"],
-  Delivery: ["deploy", "launch", "handoff", "workflow", "automation"],
+  "Développement web": ["site", "web", "interface", "frontend", "responsive", "application", "ui"],
+  "Back-end": ["api", "serveur", "server", "donnees", "database", "backend", "paiement"],
+  DevOps: ["deploiement", "deploy", "docker", "vps", "production", "automatisation"],
+  "Qualité & sécurité": ["tests", "test", "qualite", "securite", "fiabilite", "rgpd"],
 };
 
 const normalizeText = (value) =>
   String(value || "")
     .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, " ")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9+\s]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 
@@ -34,11 +36,11 @@ const hasTermMatch = (normalizedText, tokenSet, term) => {
 
 const getProfileSentence = (groupedDomains, selectedCount) => {
   if (!selectedCount) {
-    return "Drag capabilities into the board to build a delivery profile.";
+    return "Glissez des compétences dans le tableau pour construire un profil.";
   }
 
   if (groupedDomains.length === 1) {
-    return `This loadout leans into ${groupedDomains[0][0]} specialization.`;
+    return `Ce profil est centré sur le domaine ${groupedDomains[0][0]}.`;
   }
 
   if (groupedDomains.length === 2) {
@@ -46,20 +48,20 @@ const getProfileSentence = (groupedDomains, selectedCount) => {
     const difference = Math.abs(first[1] - second[1]);
 
     if (difference <= 1) {
-      return `This is a hybrid ${first[0]} + ${second[0]} stack with balanced depth.`;
+      return `Un profil hybride ${first[0]} + ${second[0]}, bien équilibré.`;
     }
 
-    return `This build prioritizes ${first[0]} with ${second[0]} support.`;
+    return `Ce profil met l'accent sur ${first[0]}, avec un appui en ${second[0]}.`;
   }
 
-  return "This build blends UX thinking, frontend craft, and delivery support.";
+  return "Ce profil couvre tout le cycle : interface, back-end, déploiement et qualité.";
 };
 
 const rankSkillsFromNeed = (skills, needText, maxSelected) => {
   const tokens = tokenizeText(needText);
   if (!tokens.length) {
     return {
-      error: "Describe your need first.",
+      error: "Décrivez d'abord votre besoin.",
       fallbackUsed: false,
       recommendedIds: [],
       boardIds: [],
@@ -157,7 +159,7 @@ const SkillLab = ({ skills, domains, maxSelected = 8 }) => {
 
   const groupedDomainEntries = useMemo(() => {
     const groups = selectedSkills.reduce((acc, skill) => {
-      const domainName = skill.domain || "Other";
+      const domainName = skill.domain || "Autre";
       if (!acc[domainName]) {
         acc[domainName] = [];
       }
@@ -278,11 +280,11 @@ const SkillLab = ({ skills, domains, maxSelected = 8 }) => {
 
     if (ranked.fallbackUsed) {
       setAnalysisMessage(
-        "No direct keyword match, showing the strongest core capabilities."
+        "Aucune correspondance directe : voici mes compétences principales."
       );
     } else {
       setAnalysisMessage(
-        "Based on your request, these are the strongest matching capabilities:"
+        "D'après votre demande, voici les compétences les plus adaptées :"
       );
     }
   };
@@ -324,7 +326,7 @@ const SkillLab = ({ skills, domains, maxSelected = 8 }) => {
 
     if (selectedSkillIds.length >= maxSelected) {
       setLimitNotice(
-        `Board limit reached (${maxSelected}). Remove one capability to continue.`
+        `Limite atteinte (${maxSelected}). Retirez une compétence pour continuer.`
       );
       return;
     }
@@ -344,19 +346,19 @@ const SkillLab = ({ skills, domains, maxSelected = 8 }) => {
 
   const renderNeedPanel = (readOnlyPreview) => (
     <div className="border border-border-subtle bg-bg-primary/60 p-5">
-      <h4 className="text-sm uppercase tracking-[0.16em] text-text-secondary">Client Need</h4>
+      <h4 className="text-sm uppercase tracking-[0.16em] text-text-secondary">Votre besoin</h4>
       <p className="text-xs text-text-tertiary mt-2">
-        Describe the business need and I will map the strongest capabilities.
+        Décrivez votre projet et je vous montre les compétences adaptées.
       </p>
       <label htmlFor={readOnlyPreview ? "client-need-preview" : "client-need"} className="sr-only">
-        What do you need me to build?
+        Que voulez-vous que je développe ?
       </label>
       <textarea
         ref={needTextareaRef}
         id={readOnlyPreview ? "client-need-preview" : "client-need"}
         value={clientNeed}
         onChange={(event) => setClientNeed(event.target.value)}
-        placeholder="Example: Need a clearer service website with stronger mobile UX and a smoother booking flow."
+        placeholder="Exemple : une application web avec paiements Stripe, une API NestJS et un déploiement Docker."
         className="mt-4 w-full min-h-[120px] border border-border-subtle bg-bg-elevated p-3 text-sm text-text-primary focus:outline-none focus:border-accent resize-y"
       />
       <div className="mt-4 flex flex-wrap gap-3">
@@ -365,14 +367,14 @@ const SkillLab = ({ skills, domains, maxSelected = 8 }) => {
           onClick={handleAnalyzeNeed}
           className="text-xs uppercase tracking-[0.16em] border border-accent/40 bg-accent-dim px-4 py-2 text-text-primary hover:border-accent transition-colors duration-200"
         >
-          Analyze Need
+          Analyser
         </button>
         <button
           type="button"
           onClick={handleResetAnalysis}
           className="text-xs uppercase tracking-[0.16em] border border-border-subtle px-4 py-2 text-text-secondary hover:text-text-primary hover:border-border-medium transition-colors duration-200"
         >
-          Reset Analysis
+          Réinitialiser
         </button>
       </div>
 
@@ -407,7 +409,7 @@ const SkillLab = ({ skills, domains, maxSelected = 8 }) => {
 
       {readOnlyPreview && (
         <p className="text-xs text-text-tertiary mt-4">
-          Drag-and-drop refinement is desktop only. Open this section on desktop to adjust the capability board manually.
+          Le glisser-déposer est disponible uniquement sur ordinateur.
         </p>
       )}
     </div>
@@ -418,16 +420,16 @@ const SkillLab = ({ skills, domains, maxSelected = 8 }) => {
       <div className="accent-glow-shell border border-border-subtle bg-bg-elevated p-6 md:p-8">
         <div className="flex items-start justify-between gap-6 mb-6">
           <div>
-            <p className="text-label">Skill Lab</p>
+            <p className="text-label">Labo de compétences</p>
             <h3 className="text-heading font-display text-text-primary mt-2">
-              Tell me what the business needs. I&apos;ll map the right capabilities.
+              Décrivez votre projet, je vous montre les compétences adaptées.
             </h3>
             <p className="text-sm text-text-secondary mt-3 max-w-2xl">
-              This view gives you a read-only recommendation preview. Drag-and-drop refinement is available on desktop.
+              Sur mobile, cette vue affiche les recommandations en lecture seule. Le glisser-déposer est disponible sur ordinateur.
             </p>
           </div>
           <span className="text-[11px] uppercase tracking-[0.16em] text-text-tertiary border border-border-subtle px-3 py-1.5 h-fit">
-            View Only
+            Lecture seule
           </span>
         </div>
         {renderNeedPanel(true)}
@@ -439,12 +441,12 @@ const SkillLab = ({ skills, domains, maxSelected = 8 }) => {
     <div className="accent-glow-shell relative overflow-visible border border-border-subtle bg-bg-elevated p-6 md:p-8">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="text-label">Skill Lab</p>
+          <p className="text-label">Labo de compétences</p>
           <h3 className="text-heading font-display text-text-primary mt-2">
-            Tell me what the business needs. I&apos;ll map the right capabilities.
+            Décrivez votre projet, je vous montre les compétences adaptées.
           </h3>
           <p className="text-sm text-text-secondary mt-3 max-w-2xl">
-            Analyze the brief to auto-fill top matches, then refine the board manually with drag and drop.
+            Analysez votre besoin pour remplir le tableau automatiquement, puis ajustez-le par glisser-déposer.
           </p>
         </div>
         <button
@@ -453,7 +455,7 @@ const SkillLab = ({ skills, domains, maxSelected = 8 }) => {
           className="text-xs uppercase tracking-[0.16em] border border-border-subtle px-4 py-2 hover:border-accent hover:text-text-primary transition-colors duration-200 disabled:opacity-40 disabled:hover:border-border-subtle"
           disabled={!selectedSkillIds.length}
         >
-          Clear Board
+          Vider le tableau
         </button>
       </div>
 
@@ -461,9 +463,9 @@ const SkillLab = ({ skills, domains, maxSelected = 8 }) => {
         <div className="space-y-6">
           {renderNeedPanel(false)}
           <div className="border border-border-subtle bg-bg-primary/60 p-5">
-            <h4 className="text-sm uppercase tracking-[0.16em] text-text-secondary">Inventory</h4>
+            <h4 className="text-sm uppercase tracking-[0.16em] text-text-secondary">Inventaire</h4>
             <p className="text-xs text-text-tertiary mt-2">
-              Drag capabilities from here into your board to fine tune recommendations.
+              Glissez des compétences d&apos;ici vers le tableau pour affiner les recommandations.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               {skills.map((skill) => {
@@ -518,7 +520,7 @@ const SkillLab = ({ skills, domains, maxSelected = 8 }) => {
           ].join(" ")}
         >
           <div className="flex items-center justify-between gap-3">
-            <h4 className="text-sm uppercase tracking-[0.16em] text-text-secondary">Build Board</h4>
+            <h4 className="text-sm uppercase tracking-[0.16em] text-text-secondary">Tableau</h4>
             <span className="text-xs text-text-tertiary">
               {selectedSkillIds.length}/{maxSelected}
             </span>
@@ -532,7 +534,7 @@ const SkillLab = ({ skills, domains, maxSelected = 8 }) => {
 
           {!selectedSkills.length ? (
             <div className="mt-5 border border-dashed border-border-subtle p-5 text-sm text-text-tertiary">
-              Analyze your brief or drag capabilities here to generate your summary.
+              Analysez votre besoin ou glissez des compétences ici pour obtenir un résumé.
             </div>
           ) : (
             <div className="mt-5 flex flex-wrap gap-3">
@@ -549,7 +551,7 @@ const SkillLab = ({ skills, domains, maxSelected = 8 }) => {
                       type="button"
                       onClick={() => handleRemoveSkill(skill.id)}
                       className="ml-2 text-text-tertiary hover:text-text-primary transition-colors duration-200"
-                      aria-label={`Remove ${skill.skill}`}
+                      aria-label={`Retirer ${skill.skill}`}
                     >
                       x
                     </button>
@@ -560,18 +562,20 @@ const SkillLab = ({ skills, domains, maxSelected = 8 }) => {
           )}
 
           <div className="mt-6 pt-5 border-t border-border-subtle">
-            <h5 className="text-xs uppercase tracking-[0.16em] text-text-secondary">Build Summary</h5>
+            <h5 className="text-xs uppercase tracking-[0.16em] text-text-secondary">Résumé</h5>
             <p className="text-sm text-text-primary mt-3">{profileSentence}</p>
             <div className="mt-4 space-y-2">
               {groupedDomainEntries.map(([domainName, list]) => {
-                const mappedDomainName = recommendedDomains.has(domainName) ? domainName : "Other";
+                const mappedDomainName = recommendedDomains.has(domainName) ? domainName : "Autre";
                 return (
                   <div
                     key={domainName}
                     className="flex items-center justify-between gap-3 text-xs border border-border-subtle px-3 py-2"
                   >
                     <span className="text-text-secondary">{mappedDomainName}</span>
-                    <span className="text-text-primary">{list.length} items</span>
+                    <span className="text-text-primary">
+                      {list.length} {list.length > 1 ? "compétences" : "compétence"}
+                    </span>
                   </div>
                 );
               })}

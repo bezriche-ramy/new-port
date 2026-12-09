@@ -123,11 +123,11 @@ const ContactMeMain = () => {
       .then(
         () => {
           setFormData({ from_name: "", from_email: "", message: "" });
-          setStatus("Message sent successfully.");
+          setStatus("Message envoyé, merci !");
           window.setTimeout(() => setStatus(""), 5000);
         },
         (error) => {
-          setStatus(`Send failed: ${error.text}`);
+          setStatus(`Échec de l'envoi : ${error.text}`);
         }
       );
   };
@@ -154,13 +154,12 @@ const ContactMeMain = () => {
               className="font-display font-bold leading-none tracking-tighter text-text-primary"
               style={{ fontSize: "clamp(3rem, 15vw, 12rem)" }}
             >
-              Let&apos;s Talk
+              Parlons-en
               <span className="text-accent">.</span>
             </h2>
             <p className="mt-4 max-w-xl text-base text-text-secondary md:text-lg">
-              Need a clearer website, a stronger customer flow, or a cleaner
-              product interface? Send a message and I will reply as soon as
-              possible.
+              Une question sur mon parcours, un stage ou un projet ? Envoyez-moi
+              un message, je vous réponds dès que possible.
             </p>
           </div>
         </div>
@@ -170,13 +169,13 @@ const ContactMeMain = () => {
             <form ref={formRef} onSubmit={sendEmail} className="space-y-8">
               <div>
                 <label className="mb-3 block text-[10px] uppercase tracking-[0.2em] text-text-tertiary">
-                  Name
+                  Nom
                 </label>
                 <input
                   className="form-input"
                   type="text"
                   name="from_name"
-                  placeholder="Your name"
+                  placeholder="Votre nom"
                   value={formData.from_name}
                   onChange={handleChange}
                   required
@@ -185,13 +184,13 @@ const ContactMeMain = () => {
 
               <div>
                 <label className="mb-3 block text-[10px] uppercase tracking-[0.2em] text-text-tertiary">
-                  Email
+                  E-mail
                 </label>
                 <input
                   className="form-input"
                   type="email"
                   name="from_email"
-                  placeholder="your@email.com"
+                  placeholder="vous@exemple.com"
                   value={formData.from_email}
                   onChange={handleChange}
                   required
@@ -205,7 +204,7 @@ const ContactMeMain = () => {
                 <textarea
                   className="form-textarea"
                   name="message"
-                  placeholder="Tell me about your project..."
+                  placeholder="Votre message..."
                   value={formData.message}
                   onChange={handleChange}
                   required
@@ -219,7 +218,7 @@ const ContactMeMain = () => {
                 className="inline-flex items-center gap-3 bg-accent px-8 py-4 text-sm font-semibold text-bg-primary transition-all duration-300 hover:gap-5"
                 data-cursor="magnetic"
               >
-                Send Message
+                Envoyer le message
                 <span className="h-[1px] w-4 bg-bg-primary" />
               </button>
             </form>
@@ -227,7 +226,7 @@ const ContactMeMain = () => {
 
           <div ref={infoShellRef} className="space-y-8">
             <div>
-              <p className="mb-4 text-label">Email</p>
+              <p className="mb-4 text-label">E-mail</p>
               <a
                 href="mailto:ramybezriche@gmail.com"
                 className="text-base text-text-primary transition-colors hover-line hover:text-accent"
@@ -237,17 +236,17 @@ const ContactMeMain = () => {
             </div>
 
             <div>
-              <p className="mb-4 text-label">Phone</p>
+              <p className="mb-4 text-label">Téléphone</p>
               <p className="text-base text-text-primary">+213 552 173 451</p>
             </div>
 
             <div>
-              <p className="mb-4 text-label">Location</p>
-              <p className="text-base text-text-primary">Alger, Algeria</p>
+              <p className="mb-4 text-label">Localisation</p>
+              <p className="text-base text-text-primary">Alger, Algérie</p>
             </div>
 
             <div>
-              <p className="mb-4 text-label">Social</p>
+              <p className="mb-4 text-label">Réseaux</p>
               <div className="flex gap-4">
                 <a
                   href="https://linkedin.com/in/ramy-bezriche"

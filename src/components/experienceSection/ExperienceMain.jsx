@@ -1,53 +1,53 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "../../lib/gsap";
+import { projects } from "../projectsSection/projectsData";
 
 const experiences = [
   {
-    job: "Full Stack Developer (Freelance)",
-    company: "Remote",
-    date: "Sep 2025 - Present",
+    job: "Stagiaire, département IT",
+    company: "Shams Djazair, Alger",
+    date: "Février 2026 – juin 2026 (5 mois)",
     responsibilities: [
-      "Designed and shipped modern websites and product interfaces for independent clients.",
-      "Delivered responsive UI systems and reusable components with production-ready frontend implementation.",
-      "Worked directly with stakeholders to turn business goals into clearer user journeys.",
-      "Improved performance, consistency, and trust signals across active deployments.",
+      "Conception, développement et déploiement de WeLink, plateforme de suivi de fichiers et de gestion de projets (projets, tâches, réunions et fichiers des équipes).",
+      "Développement du frontend avec React et Vite, et de l'API avec NestJS, avec PostgreSQL pour les données et MinIO pour le stockage des fichiers.",
+      "Mise en place de files d'attente BullMQ pour les traitements asynchrones, et de la messagerie en temps réel avec Centrifugo.",
+      "Développement de microservices orientés événements pour les notifications par e-mail et les invitations de calendrier.",
+      "Conteneurisation avec Docker Compose et déploiement sur un serveur VPS, avec une chaîne d'intégration et de déploiement continus via GitHub Webhooks.",
     ],
   },
   {
-    job: "Travel Agency Front-End",
-    company: "Client based in Nice, France",
-    date: "2025",
+    job: "Développeur web full stack (freelance)",
+    company: "À distance, clients basés en France",
+    date: "Septembre 2025 – présent",
     responsibilities: [
-      "Built a fast, mobile-first interface for a European travel booking platform.",
-      "Improved the booking journey with clearer layouts, accessible components, and modern visual design.",
+      "UMEL Couture : plateforme de réservation et logiciel de gestion d'atelier pour une boutique de robes de mariée (Next.js, Prisma, PostgreSQL, Stripe).",
+      "ELEV8 : plateforme web de coaching sportif en trois langues, avec paiements Stripe Connect et temps réel via Centrifugo.",
+      "Plus de 650 tests unitaires (Vitest) et tests de bout en bout (Playwright) sur ELEV8, déploiement Docker sur VPS.",
     ],
   },
   {
-    job: "Enterprise UI Presentation Layer",
-    company: "Shams El Djazair, Algiers, Algeria",
-    date: "2025",
+    job: "Stagiaire, Technology & Innovation, département Optimization",
+    company: "Djezzy, Alger",
+    date: "Juillet 2024 – septembre 2024",
     responsibilities: [
-      "Engineered the presentation layer for one of Algeria's largest enterprises.",
-      "Maintained UI consistency, cross-browser reliability, and a cleaner experience across complex internal flows.",
-    ],
-  },
-  {
-    job: "Telecom Engineering Intern",
-    company: "Djezzy, Algiers",
-    date: "Jul 2024 - Sep 2024",
-    responsibilities: [
-      "Analyzed LTE, RRC, and S1 performance indicators across production datasets.",
-      "Supported automated KPI reporting and alerting workflows.",
-      "Improved PRB usage reporting and operational visibility for network teams.",
+      "Analyse des indicateurs de performance (KPI) des connexions LTE, RRC et S1.",
+      "Participation à l'optimisation des performances du réseau et à la mise en place d'un reporting automatisé.",
+      "Surveillance de l'utilisation des PRB (Physical Resource Blocks) et amélioration des systèmes de reporting existants.",
     ],
   },
 ];
 
 const expertiseAreas = [
-  { name: "UX/UI Direction", level: 95 },
-  { name: "Responsive Product Design", level: 92 },
-  { name: "Frontend Delivery", level: 90 },
-  { name: "Client Collaboration", level: 86 },
+  { name: "Développement web (React, Next.js)", level: 92 },
+  { name: "Back-end et API (NestJS, PostgreSQL)", level: 85 },
+  { name: "DevOps (Docker, CI/CD)", level: 78 },
+  { name: "Tests et qualité (Vitest, Playwright)", level: 80 },
+];
+
+const stats = [
+  { value: "2", label: "Stages" },
+  { value: "2", label: "Clients en France" },
+  { value: String(projects.length), label: "Projets" },
 ];
 
 const ExperienceMain = () => {
@@ -204,31 +204,27 @@ const ExperienceMain = () => {
 
       <div className="section-padding max-container relative z-10">
         <div className="mb-12 flex items-center gap-4">
-          <span className="text-label">Experience</span>
+          <span className="text-label">Expérience</span>
           <div className="h-[1px] flex-1 bg-border-subtle" />
         </div>
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
           <div ref={leftColRef}>
             <h2 className="text-display font-display text-text-primary">
-              Client
+              Parcours
               <br />
-              Experience
+              professionnel
             </h2>
 
-            <div className="mt-8 flex gap-8">
-              <div>
-                <span className="font-display text-3xl text-accent">3+</span>
-                <p className="mt-1 text-xs uppercase tracking-wider text-text-tertiary">
-                  Years
-                </p>
-              </div>
-              <div>
-                <span className="font-display text-3xl text-accent">20+</span>
-                <p className="mt-1 text-xs uppercase tracking-wider text-text-tertiary">
-                  Projects
-                </p>
-              </div>
+            <div className="mt-8 flex flex-wrap gap-8">
+              {stats.map((stat) => (
+                <div key={stat.label}>
+                  <span className="font-display text-3xl text-accent">{stat.value}</span>
+                  <p className="mt-1 text-xs uppercase tracking-wider text-text-tertiary">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
             </div>
 
             <div className="mt-10 space-y-4">

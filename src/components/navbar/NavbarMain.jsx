@@ -177,7 +177,7 @@ const NavbarMain = () => {
             type="button"
             onClick={() => scrollToSection("hero", { offset: 0 })}
             className="select-none"
-            aria-label="Scroll to hero"
+            aria-label="Retour à l’accueil"
           >
             <span className="font-display text-lg tracking-tight text-text-primary">
               RB
@@ -216,12 +216,12 @@ const NavbarMain = () => {
               type="button"
               onClick={handleToggleMenu}
               className="inline-flex h-11 items-center gap-3 border border-border-medium bg-bg-elevated/80 px-4 backdrop-blur-sm transition-colors duration-300 hover:border-accent lg:hidden"
-              aria-label="Toggle menu"
+              aria-label="Ouvrir ou fermer le menu"
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
             >
               <span className="text-[10px] uppercase tracking-[0.28em] text-text-secondary">
-                {menuOpen ? "Close" : "Menu"}
+                {menuOpen ? "Fermer" : "Menu"}
               </span>
               <span className="relative block h-3 w-5">
                 <span
@@ -294,7 +294,7 @@ const NavbarMain = () => {
               type="button"
               onClick={() => handleMobileNavigation("hero")}
               className="select-none"
-              aria-label="Scroll to hero"
+              aria-label="Retour à l’accueil"
             >
               <span className="font-display text-lg tracking-tight text-text-primary">
                 RB
@@ -311,7 +311,7 @@ const NavbarMain = () => {
                 onClick={() => dispatch(closeMenu())}
                 className="inline-flex h-11 items-center gap-3 border border-border-medium px-4 text-sm text-text-primary transition-colors duration-300 hover:border-accent"
               >
-                Close
+                Fermer
                 <span className="relative block h-3 w-3">
                   <span className="absolute left-0 top-[5px] block h-[1.5px] w-full rotate-45 bg-text-primary" />
                   <span className="absolute left-0 top-[5px] block h-[1.5px] w-full -rotate-45 bg-text-primary" />
@@ -359,7 +359,7 @@ const NavbarMain = () => {
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="font-code text-[10px] uppercase tracking-[0.26em] text-text-tertiary">
-                  Open to select projects
+                  Candidat à un master en France
                 </p>
                 <p className="mt-3 max-w-[28ch] text-sm leading-relaxed text-text-secondary">
                   {mobileMenuStatus}

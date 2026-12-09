@@ -2,15 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "../../lib/gsap";
 
 const certificates = [
-  { image: "https://i.ibb.co/MyzFsd4X/cer1.png", title: "Professional Development Achievement" },
-  { image: "https://i.ibb.co/VYNJ4mnj/cer2.png", title: "Technical Leadership Recognition" },
-  { image: "https://i.ibb.co/PZrchQ2V/cer3.png", title: "Development Excellence Certification" },
-  { image: "https://i.ibb.co/v6sqv2Xk/Rami-Bezriche.png", title: "Certificate 4" },
-  { image: "https://i.ibb.co/CpDQZ14n/Bezriche-Ramy-2.png", title: "Certificate 5" },
-  { image: "https://i.ibb.co/XxQqQfrs/Bezriche-Ramy-3.png", title: "Certificate 6" },
-  { image: "https://i.ibb.co/WNGSLzpQ/ramy.png", title: "Certificate 7" },
-  { image: "https://i.ibb.co/Wpzcx1TB/Bezriche-Ramy-1.png", title: "Certificate 8" },
-  { image: "https://i.ibb.co/4RgvVnNj/bezriche-ramy.png", title: "Certificate 9" },
+  { image: "https://i.ibb.co/MyzFsd4X/cer1.png", title: "Développement professionnel" },
+  { image: "https://i.ibb.co/VYNJ4mnj/cer2.png", title: "Leadership technique" },
+  { image: "https://i.ibb.co/PZrchQ2V/cer3.png", title: "Excellence en développement" },
+  { image: "https://i.ibb.co/v6sqv2Xk/Rami-Bezriche.png", title: "Certificat 4" },
+  { image: "https://i.ibb.co/CpDQZ14n/Bezriche-Ramy-2.png", title: "Certificat 5" },
+  { image: "https://i.ibb.co/XxQqQfrs/Bezriche-Ramy-3.png", title: "Certificat 6" },
+  { image: "https://i.ibb.co/WNGSLzpQ/ramy.png", title: "Certificat 7" },
+  { image: "https://i.ibb.co/Wpzcx1TB/Bezriche-Ramy-1.png", title: "Certificat 8" },
+  { image: "https://i.ibb.co/4RgvVnNj/bezriche-ramy.png", title: "Certificat 9" },
 ];
 
 const CertificateMain = () => {
@@ -126,18 +126,18 @@ const CertificateMain = () => {
         {/* Header */}
         <div ref={headerRef}>
           <div className="flex items-center gap-4 mb-12">
-            <span className="text-label">Certifications</span>
+            <span className="text-label">Certificats</span>
             <div className="flex-1 h-[1px] bg-border-subtle" />
             <span className="text-xs text-text-tertiary font-code">
-              {String(certificates.length).padStart(2, "0")} Certs
+              {String(certificates.length).padStart(2, "0")} certificats
             </span>
           </div>
 
           <h2 className="text-heading font-display text-text-primary mb-4">
-            Certifications & Achievements
+            Certificats et distinctions
           </h2>
           <p className="text-text-secondary text-sm md:text-base max-w-xl mb-14 leading-relaxed">
-            Verified credentials spanning product thinking, development, and technical leadership.
+            Certificats obtenus en développement, en leadership technique et dans la vie associative.
           </p>
         </div>
 
@@ -152,7 +152,7 @@ const CertificateMain = () => {
               type="button"
               onClick={() => setSelectedIndex(i)}
               className="group relative text-left overflow-hidden bg-bg-primary border border-border-subtle hover:border-accent/30 transition-all duration-500 will-change-transform"
-              data-cursor-label="View"
+              data-cursor-label="Voir"
             >
               {/* Number badge */}
               <span className="absolute top-3 left-3 z-10 text-[10px] font-code text-text-tertiary bg-bg-primary/80 backdrop-blur-sm px-2 py-1 border border-border-subtle opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -237,7 +237,7 @@ const CertificateMain = () => {
                   }}
                   className="text-xs text-text-tertiary border border-border-medium px-3 py-2 hover:text-text-primary hover:border-text-primary transition-all duration-200"
                 >
-                  Prev
+                  Précédent
                 </button>
                 <button
                   type="button"
@@ -247,14 +247,14 @@ const CertificateMain = () => {
                   }}
                   className="text-xs text-text-tertiary border border-border-medium px-3 py-2 hover:text-text-primary hover:border-text-primary transition-all duration-200"
                 >
-                  Next
+                  Suivant
                 </button>
                 <button
                   type="button"
                   onClick={closeModal}
                   className="text-xs text-text-tertiary border border-border-medium px-4 py-2 hover:text-accent hover:border-accent transition-all duration-200"
                 >
-                  Close
+                  Fermer
                 </button>
               </div>
             </div>

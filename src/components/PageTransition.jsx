@@ -79,7 +79,7 @@ const PageTransition = ({ onComplete }) => {
           0
         </p>
         <p ref={nameRef} className="mt-6 text-label opacity-0">
-          Ramy Bezriche - UX/UI Portfolio
+          Ramy Bezriche - Portfolio
         </p>
       </div>
     </div>
