@@ -124,12 +124,16 @@ export const projects = [
     tag: "Projet universitaire",
     summary: "Application de démonstration de plusieurs algorithmes de chiffrement.",
     images: [
-      {
-        src: "https://i.ibb.co/VWTzzcKd/Screenshot-from-2025-05-01-16-53-08.png",
-        alt: "CryptDecrypt : aperçu de l'application",
-      },
+      { src: asset("projects/cryptdecrypt/accueil.jpg"), alt: "CryptDecrypt : page d'accueil et liste des algorithmes" },
+      { src: asset("projects/cryptdecrypt/vigenere.jpg"), alt: "CryptDecrypt : chiffrement de Vigenère" },
+      { src: asset("projects/cryptdecrypt/aes-128.jpg"), alt: "CryptDecrypt : chiffrement AES-128" },
+      { src: asset("projects/cryptdecrypt/analyse-frequences.jpg"), alt: "CryptDecrypt : analyse de fréquences en français" },
     ],
-    highlights: ["Démonstration de plusieurs algorithmes de chiffrement, développée en Java et en Python."],
+    highlights: [
+      "Démonstration de plusieurs algorithmes de chiffrement, développée en Java et en Python.",
+      "12 outils interactifs : DES, César, Vigenère, Affine, Hill, Playfair, masque jetable, RC4, AES-128, El Gamal, indice de coïncidence et analyse de fréquences.",
+      "Chiffrement et déchiffrement en direct, avec une explication de chaque algorithme.",
+    ],
     technologies: ["Java", "Python", "Cryptographie"],
     links: [
       { label: "Démo", href: "https://crypto-project-sable-nu.vercel.app/", kind: "demo" },
