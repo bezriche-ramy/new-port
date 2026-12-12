@@ -47,7 +47,7 @@ const BackToTop = () => {
       ref={btnRef}
       type="button"
       onClick={handleScrollToTop}
-      className="theme-soft-panel fixed bottom-8 right-8 z-[98] flex h-12 w-12 items-center justify-center rounded-full border border-border-medium bg-bg-elevated transition-colors duration-300 hover:border-accent"
+      className="theme-soft-panel fixed bottom-5 right-5 z-[98] md:bottom-8 md:right-8 flex h-12 w-12 items-center justify-center rounded-full border border-border-medium bg-bg-elevated transition-colors duration-300 hover:border-accent"
       style={{ transform: "scale(0)", opacity: 0 }}
       aria-label="Retour en haut"
       data-cursor="magnetic"

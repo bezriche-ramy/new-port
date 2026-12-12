@@ -52,7 +52,7 @@ const AboutMeMain = () => {
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top 68%",
-              toggleActions: "play none none reverse",
+              once: true,
             },
           }
         );
@@ -72,7 +72,7 @@ const AboutMeMain = () => {
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top 64%",
-              toggleActions: "play none none reverse",
+              once: true,
             },
           }
         );
@@ -92,7 +92,7 @@ const AboutMeMain = () => {
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top 62%",
-              toggleActions: "play none none reverse",
+              once: true,
             },
           }
         );

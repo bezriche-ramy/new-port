@@ -4,7 +4,7 @@ import { navigationLinks, navigationOffset } from "../../lib/navigation";
 
 const FooterMain = () => {
   return (
-    <footer className="border-t border-border-subtle">
+    <footer className="border-t border-border-subtle pb-16">
       <div className="section-padding-sm max-container">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           {/* Logo */}
@@ -32,7 +32,7 @@ const FooterMain = () => {
 
         <div className="mt-8 h-[1px] bg-border-subtle" />
 
-        <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="mt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
           <p className="text-xs text-text-tertiary">
             &copy; 2026 Ramy Bezriche. Tous droits réservés.
           </p>

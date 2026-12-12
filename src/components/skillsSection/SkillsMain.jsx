@@ -18,17 +18,16 @@ const SkillsMain = () => {
       if (headingRef.current) {
         gsap.fromTo(
           headingRef.current,
-          { y: 40, opacity: 0, filter: "blur(6px)" },
+          { y: 40, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            filter: "blur(0px)",
             duration: 0.85,
             ease: "power3.out",
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top 70%",
-              toggleActions: "play reverse play reverse",
+              once: true,
             },
           }
         );
@@ -48,7 +47,7 @@ const SkillsMain = () => {
             scrollTrigger: {
               trigger: domainsList[0],
               start: "top 80%",
-              toggleActions: "play reverse play reverse",
+              once: true,
             },
           }
         );
@@ -127,7 +126,7 @@ const SkillsMain = () => {
         }}
       />
 
-      <div className="section-padding max-container relative z-10">
+      <div className="section-padding max-container relative z-10 !pb-0">
         <div className="mb-12 flex items-center gap-4">
           <span className="text-label">Compétences</span>
           <div className="h-[1px] flex-1 bg-border-subtle" />
@@ -210,9 +209,9 @@ const SkillsMain = () => {
                 {domain.items.map((item) => (
                   <li
                     key={item}
-                    className="flex items-center gap-2 text-sm text-text-secondary"
+                    className="flex items-start gap-2 text-sm text-text-secondary"
                   >
-                    <span className="h-1 w-1 rounded-full bg-text-tertiary" />
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-text-tertiary" />
                     {item}
                   </li>
                 ))}

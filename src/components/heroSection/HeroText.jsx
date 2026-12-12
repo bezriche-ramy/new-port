@@ -39,7 +39,7 @@ const HeroText = () => {
             each: 0.04,
             from: "start",
           },
-          delay: 2,
+          delay: 0.1,
         }
       );
 
@@ -53,7 +53,7 @@ const HeroText = () => {
           duration: 0.9,
           ease: "power3.out",
           stagger: 0.15,
-          delay: 2.8,
+          delay: 0.5,
         }
       );
     }, wrapperRef);
@@ -82,7 +82,7 @@ const HeroText = () => {
 
   return (
     <div ref={wrapperRef} style={{ perspective: "1000px" }}>
-      <div className="hero-reveal mb-8">
+      <div className="hero-reveal mb-6">
         <span
           ref={roleRef}
           className="inline-block text-sm font-medium tracking-wide text-accent md:text-base"
@@ -131,18 +131,18 @@ const HeroText = () => {
         </span>
       </h1>
 
-      <p className="hero-reveal mt-8 max-w-2xl text-base leading-relaxed text-text-secondary md:mt-12 md:text-lg">
+      <p className="hero-reveal mt-6 max-w-2xl text-base leading-relaxed text-text-secondary md:mt-8 md:text-lg">
         Étudiant en cinquième année d&apos;ingénieur d&apos;État en informatique à
         l&apos;USTHB (Alger). Je crée des applications web utiles, de l&apos;idée
         jusqu&apos;à la mise en ligne, et je travaille en freelance pour des clients
         en France.
       </p>
 
-      <div className="hero-reveal mt-10 flex flex-col gap-4 sm:flex-row">
-        <MagneticButton strength={0.3}>
+      <div className="hero-reveal mt-8 flex flex-col gap-3 md:flex-row md:gap-4">
+        <MagneticButton strength={0.3} className="w-full md:w-auto">
           <button
             type="button"
-            className="inline-flex items-center gap-3 bg-accent px-7 py-3.5 text-sm font-semibold text-bg-primary transition-all duration-300 hover:gap-5"
+            className="inline-flex w-full items-center justify-center gap-3 whitespace-nowrap bg-accent px-7 py-3.5 text-sm font-semibold text-bg-primary transition-all duration-300 hover:gap-5"
             onClick={() => scrollToSection("projects", { offset: -80 })}
             data-cursor="magnetic"
           >
@@ -151,10 +151,10 @@ const HeroText = () => {
           </button>
         </MagneticButton>
 
-        <MagneticButton strength={0.3}>
+        <MagneticButton strength={0.3} className="w-full md:w-auto">
           <button
             type="button"
-            className="inline-flex items-center gap-3 border border-border-medium px-7 py-3.5 text-sm font-medium text-text-primary transition-all duration-300 hover:gap-5 hover:border-text-primary"
+            className="inline-flex w-full items-center justify-center gap-3 whitespace-nowrap border border-border-medium px-7 py-3.5 text-sm font-medium text-text-primary transition-all duration-300 hover:gap-5 hover:border-text-primary"
             onClick={() => scrollToSection("contact", { offset: -80 })}
             data-cursor="magnetic"
           >
@@ -164,12 +164,12 @@ const HeroText = () => {
         </MagneticButton>
       </div>
 
-      <div className="hero-reveal mt-16 flex flex-wrap items-center gap-5 text-xs uppercase tracking-widest text-text-tertiary md:gap-8">
+      <div className="hero-reveal mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs uppercase tracking-widest text-text-tertiary md:mt-12">
         <span>USTHB · Promo 2027</span>
-        <span className="h-[1px] w-10 bg-border-medium" />
+        <span className="h-[1px] w-6 bg-border-medium" />
         <span>React · NestJS · Docker</span>
-        <span className="hidden h-[1px] w-10 bg-border-medium sm:block" />
-        <span className="hidden sm:inline">Français B2 · Anglais C1</span>
+        <span className="hidden h-[1px] w-6 bg-border-medium md:block" />
+        <span className="hidden md:inline">Français B2 · Anglais C1</span>
       </div>
     </div>
   );

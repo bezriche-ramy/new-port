@@ -105,7 +105,7 @@ const HeroMain = () => {
     <section
       id="hero"
       ref={heroRef}
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-20 pb-16 md:pt-24"
     >
       <div
         ref={auroraRef}

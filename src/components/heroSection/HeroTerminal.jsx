@@ -94,6 +94,9 @@ const commands = {
 const INITIAL_LINES = [
   { type: "system", text: "Bienvenue ! Tapez 'help' pour explorer." },
   { type: "system", text: "" },
+  { type: "input", text: "whoami" },
+  ...commands.whoami().map((text) => ({ type: "output", text })),
+  { type: "output", text: "" },
 ];
 
 const HeroTerminal = () => {
@@ -119,7 +122,7 @@ const HeroTerminal = () => {
     gsap.fromTo(
       containerRef.current,
       { y: 40, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", delay: 3 }
+      { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", delay: 0.6 }
     );
   }, []);
 

@@ -5,12 +5,12 @@ const certificates = [
   { image: "https://i.ibb.co/MyzFsd4X/cer1.png", title: "Développement professionnel" },
   { image: "https://i.ibb.co/VYNJ4mnj/cer2.png", title: "Leadership technique" },
   { image: "https://i.ibb.co/PZrchQ2V/cer3.png", title: "Excellence en développement" },
-  { image: "https://i.ibb.co/v6sqv2Xk/Rami-Bezriche.png", title: "Certificat 4" },
-  { image: "https://i.ibb.co/CpDQZ14n/Bezriche-Ramy-2.png", title: "Certificat 5" },
-  { image: "https://i.ibb.co/XxQqQfrs/Bezriche-Ramy-3.png", title: "Certificat 6" },
-  { image: "https://i.ibb.co/WNGSLzpQ/ramy.png", title: "Certificat 7" },
-  { image: "https://i.ibb.co/Wpzcx1TB/Bezriche-Ramy-1.png", title: "Certificat 8" },
-  { image: "https://i.ibb.co/4RgvVnNj/bezriche-ramy.png", title: "Certificat 9" },
+  { image: "https://i.ibb.co/v6sqv2Xk/Rami-Bezriche.png", title: "Google I/O Extended 2025 : chef d'équipe communication" },
+  { image: "https://i.ibb.co/CpDQZ14n/Bezriche-Ramy-2.png", title: "Organisation de l'IGDG 2025" },
+  { image: "https://i.ibb.co/XxQqQfrs/Bezriche-Ramy-3.png", title: "Organisateur GDG Algiers, saison 2024/25" },
+  { image: "https://i.ibb.co/WNGSLzpQ/ramy.png", title: "Mentor du GDG Algiers Integration Program" },
+  { image: "https://i.ibb.co/Wpzcx1TB/Bezriche-Ramy-1.png", title: "Welcome Day 2025 : chef d'équipe communication" },
+  { image: "https://i.ibb.co/4RgvVnNj/bezriche-ramy.png", title: "Organisateur de GDG Hack 3.0" },
 ];
 
 const CertificateMain = () => {
@@ -184,11 +184,11 @@ const CertificateMain = () => {
               </div>
 
               {/* Info */}
-              <div className="px-4 pb-4 pt-3 flex items-center justify-between gap-3">
-                <p className="text-sm text-text-secondary group-hover:text-text-primary transition-colors duration-300 truncate">
+              <div className="px-3 pb-3 pt-3 flex items-start justify-between gap-3 md:px-4 md:pb-4">
+                <p lang="fr" className="text-[13px] md:text-sm text-text-secondary group-hover:text-text-primary transition-colors duration-300 leading-snug break-words">
                   {cert.title}
                 </p>
-                <span className="w-6 h-[1px] bg-border-subtle group-hover:bg-accent group-hover:w-10 transition-all duration-500 shrink-0" />
+                <span className="hidden md:block mt-2.5 w-6 h-[1px] bg-border-subtle group-hover:bg-accent group-hover:w-10 transition-all duration-500 shrink-0" />
               </div>
             </button>
           ))}

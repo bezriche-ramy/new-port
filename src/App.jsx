@@ -1,7 +1,6 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import NavbarMain from "./components/navbar/NavbarMain";
 import HeroMain from "./components/heroSection/HeroMain";
-import PageTransition from "./components/PageTransition";
 import ScrollProgress from "./components/ScrollProgress";
 import EasterEgg from "./components/EasterEgg";
 import BackToTop from "./components/BackToTop";
@@ -67,7 +66,6 @@ const LazyContentReady = () => {
 };
 
 function App() {
-  const [isIntroActive, setIsIntroActive] = useState(true);
   const lenisRef = useRef(null);
   const refreshRafRef = useRef(0);
   const refreshTimeoutRef = useRef(0);
@@ -141,34 +139,8 @@ function App() {
     };
   }, []);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    const body = document.body;
-
-    if (isIntroActive) {
-      root.style.overflow = "hidden";
-      body.style.overflow = "hidden";
-      lenisRef.current?.stop();
-      return () => {
-        root.style.overflow = "";
-        body.style.overflow = "";
-      };
-    }
-
-    root.style.overflow = "";
-    body.style.overflow = "";
-    lenisRef.current?.start();
-    emitLayoutUpdated();
-
-    return () => {
-      root.style.overflow = "";
-      body.style.overflow = "";
-    };
-  }, [isIntroActive]);
-
   return (
     <>
-      <PageTransition onComplete={() => setIsIntroActive(false)} />
       <ScrollProgress />
       <EasterEgg />
       <BackToTop />
