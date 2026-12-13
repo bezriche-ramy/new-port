@@ -13,7 +13,7 @@ import {
 } from "react-icons/bs";
 import { gsap } from "../../lib/gsap";
 
-const linkIcons = {
+export const linkIcons = {
   site: BsGlobe2,
   demo: BsArrowUpRight,
   code: BsGithub,
@@ -42,17 +42,23 @@ ProjectCover.propTypes = {
   label: PropTypes.string,
 };
 
-const imageShape = PropTypes.shape({
+export const imageShape = PropTypes.shape({
   src: PropTypes.string.isRequired,
   alt: PropTypes.string.isRequired,
 });
 
-const ProjectGallery = ({ name, images }) => {
+export const ProjectGallery = ({ name, images, globalKeys = true, frameClassName = "" }) => {
   const [active, setActive] = useState(0);
   const count = images.length;
 
+  const handleArrowKey = (event) => {
+    if (event.key === "ArrowRight") setActive((current) => (current + 1) % count);
+    if (event.key === "ArrowLeft") setActive((current) => (current - 1 + count) % count);
+  };
+
+  // In the modal, arrows work anywhere; on the page, only inside this gallery.
   useEffect(() => {
-    if (count < 2) return undefined;
+    if (!globalKeys || count < 2) return undefined;
 
     const onKey = (event) => {
       if (event.key === "ArrowRight") setActive((current) => (current + 1) % count);
@@ -61,7 +67,7 @@ const ProjectGallery = ({ name, images }) => {
 
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [count]);
+  }, [count, globalKeys]);
 
   if (!count) {
     return (
@@ -75,14 +81,16 @@ const ProjectGallery = ({ name, images }) => {
   const image = images[active];
 
   return (
-    <div>
-      <div className="relative aspect-video w-full overflow-hidden bg-bg-surface">
+    <div onKeyDown={globalKeys || count < 2 ? undefined : handleArrowKey}>
+      <div
+        className={`relative flex aspect-video w-full items-center justify-center overflow-hidden bg-bg-surface ${frameClassName}`}
+      >
         <img
           key={image.src}
           src={image.src}
           alt={image.alt}
           decoding="async"
-          className="h-full w-full object-contain"
+          className="max-h-full max-w-full object-contain"
         />
 
         {count > 1 && (
@@ -137,6 +145,8 @@ const ProjectGallery = ({ name, images }) => {
 ProjectGallery.propTypes = {
   name: PropTypes.string.isRequired,
   images: PropTypes.arrayOf(imageShape).isRequired,
+  globalKeys: PropTypes.bool,
+  frameClassName: PropTypes.string,
 };
 
 const ProjectModal = ({ project, onClose }) => {

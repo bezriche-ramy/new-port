@@ -11,6 +11,8 @@
  * @property {string} name
  * @property {string=} year
  * @property {string} tag
+ * @property {boolean=} featured  Shown as a large section instead of a card
+ * @property {string=} role
  * @property {string} summary
  * @property {{ src: string, alt: string }[]} images
  * @property {string[]} highlights
@@ -23,32 +25,11 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
 /** @type {Project[]} */
 export const projects = [
   {
-    name: "WeLink",
-    year: "2026",
-    tag: "Stage · Shams Djazair",
-    summary:
-      "Plateforme de suivi de fichiers et de gestion de projets : projets, tâches, réunions et fichiers des équipes.",
-    images: [
-      { src: asset("projects/welink/master-liste.png"), alt: "WeLink : master liste des documents d'un projet" },
-      { src: asset("projects/welink/envois.png"), alt: "WeLink : suivi des envois de documents" },
-      { src: asset("projects/welink/reunions.png"), alt: "WeLink : planning des réunions du projet" },
-    ],
-    highlights: [
-      "Conception, développement et déploiement de WeLink, plateforme de suivi de fichiers et de gestion de projets (projets, tâches, réunions et fichiers des équipes).",
-      "Développement du frontend avec React et Vite, et de l'API avec NestJS, avec PostgreSQL pour les données et MinIO pour le stockage des fichiers.",
-      "Mise en place de files d'attente BullMQ pour les traitements asynchrones, et de la messagerie en temps réel avec Centrifugo.",
-      "Développement de microservices orientés événements pour les notifications par e-mail et les invitations de calendrier.",
-      "Conteneurisation avec Docker Compose et déploiement sur un serveur VPS, avec une chaîne d'intégration et de déploiement continus via GitHub Webhooks.",
-    ],
-    technologies: ["React", "Vite", "NestJS", "PostgreSQL", "MinIO", "BullMQ", "Centrifugo", "Docker Compose"],
-    links: [
-      { label: "Post du CEO", href: "https://lnkd.in/p/dga-2fgC", kind: "linkedin" },
-    ],
-  },
-  {
     name: "ELEV8",
     year: "2026",
     tag: "Freelance · Client en France",
+    featured: true,
+    role: "Développeur web full stack en freelance, pour un client en France",
     summary:
       "Plateforme web de coaching sportif en trois langues, avec trois espaces : coach, athlète et super administrateur.",
     images: [
@@ -68,6 +49,31 @@ export const projects = [
     ],
     technologies: ["TypeScript", "Stripe", "Stripe Connect", "Centrifugo", "Vitest", "Playwright", "Docker", "Caddy"],
     links: [{ label: "Voir le site", href: "https://myelev8.app", kind: "site" }],
+  },
+  {
+    name: "WeLink",
+    year: "2026",
+    tag: "Stage · Shams Djazair",
+    featured: true,
+    role: "Stagiaire, département IT chez Shams Djazair (Alger), février – juin 2026",
+    summary:
+      "Plateforme de suivi de fichiers et de gestion de projets : projets, tâches, réunions et fichiers des équipes.",
+    images: [
+      { src: asset("projects/welink/master-liste.png"), alt: "WeLink : master liste des documents d'un projet" },
+      { src: asset("projects/welink/envois.png"), alt: "WeLink : suivi des envois de documents" },
+      { src: asset("projects/welink/reunions.png"), alt: "WeLink : planning des réunions du projet" },
+    ],
+    highlights: [
+      "Conception, développement et déploiement de WeLink, plateforme de suivi de fichiers et de gestion de projets (projets, tâches, réunions et fichiers des équipes).",
+      "Développement du frontend avec React et Vite, et de l'API avec NestJS, avec PostgreSQL pour les données et MinIO pour le stockage des fichiers.",
+      "Mise en place de files d'attente BullMQ pour les traitements asynchrones, et de la messagerie en temps réel avec Centrifugo.",
+      "Développement de microservices orientés événements pour les notifications par e-mail et les invitations de calendrier.",
+      "Conteneurisation avec Docker Compose et déploiement sur un serveur VPS, avec une chaîne d'intégration et de déploiement continus via GitHub Webhooks.",
+    ],
+    technologies: ["React", "Vite", "NestJS", "PostgreSQL", "MinIO", "BullMQ", "Centrifugo", "Docker Compose"],
+    links: [
+      { label: "Post du CEO", href: "https://lnkd.in/p/dga-2fgC", kind: "linkedin" },
+    ],
   },
   {
     name: "UMEL Couture",

@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "../../lib/gsap";
 
+const certificateImage = (n) =>
+  `${import.meta.env.BASE_URL}certificates/certificat-${n}.jpg`;
+
 const certificates = [
-  { image: "https://i.ibb.co/MyzFsd4X/cer1.png", title: "Développement professionnel" },
-  { image: "https://i.ibb.co/VYNJ4mnj/cer2.png", title: "Leadership technique" },
-  { image: "https://i.ibb.co/PZrchQ2V/cer3.png", title: "Excellence en développement" },
-  { image: "https://i.ibb.co/v6sqv2Xk/Rami-Bezriche.png", title: "Google I/O Extended 2025 : chef d'équipe communication" },
-  { image: "https://i.ibb.co/CpDQZ14n/Bezriche-Ramy-2.png", title: "Organisation de l'IGDG 2025" },
-  { image: "https://i.ibb.co/XxQqQfrs/Bezriche-Ramy-3.png", title: "Organisateur GDG Algiers, saison 2024/25" },
-  { image: "https://i.ibb.co/WNGSLzpQ/ramy.png", title: "Mentor du GDG Algiers Integration Program" },
-  { image: "https://i.ibb.co/Wpzcx1TB/Bezriche-Ramy-1.png", title: "Welcome Day 2025 : chef d'équipe communication" },
-  { image: "https://i.ibb.co/4RgvVnNj/bezriche-ramy.png", title: "Organisateur de GDG Hack 3.0" },
+  { image: certificateImage(1), title: "Développement professionnel" },
+  { image: certificateImage(2), title: "Leadership technique" },
+  { image: certificateImage(3), title: "Excellence en développement" },
+  { image: certificateImage(4), title: "Google I/O Extended 2025 : chef d'équipe communication" },
+  { image: certificateImage(5), title: "Organisation de l'IGDG 2025" },
+  { image: certificateImage(6), title: "Organisateur GDG Algiers, saison 2024/25" },
+  { image: certificateImage(7), title: "Mentor du GDG Algiers Integration Program" },
+  { image: certificateImage(8), title: "Welcome Day 2025 : chef d'équipe communication" },
+  { image: certificateImage(9), title: "Organisateur de GDG Hack 3.0" },
 ];
 
 const CertificateMain = () => {
@@ -159,7 +162,7 @@ const CertificateMain = () => {
                 {String(i + 1).padStart(2, "0")}
               </span>
 
-              {/* Image — grayscale by default, color on hover */}
+              {/* Image */}
               <div className="relative aspect-[4/3] overflow-hidden bg-bg-surface">
                 <img
                   src={cert.image}
@@ -167,20 +170,9 @@ const CertificateMain = () => {
                   loading="lazy"
                   decoding="async"
                   fetchPriority={i < 3 ? "high" : "auto"}
-                  className="w-full h-full object-contain p-3 grayscale group-hover:grayscale-0 scale-[1.01] group-hover:scale-100 transition-all duration-500 ease-out"
+                  className="w-full h-full object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
 
-                {/* Subtle scan line overlay */}
-                <div
-                  className="absolute inset-0 pointer-events-none opacity-[0.03] group-hover:opacity-0 transition-opacity duration-500"
-                  style={{
-                    backgroundImage:
-                      "repeating-linear-gradient(0deg, transparent, transparent 2px, rgb(var(--hero-grid-rgb) / 0.18) 2px, rgb(var(--hero-grid-rgb) / 0.18) 4px)",
-                  }}
-                />
-
-                {/* Bottom gradient fade */}
-                <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-bg-primary to-transparent" />
               </div>
 
               {/* Info */}

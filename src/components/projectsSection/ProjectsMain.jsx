@@ -3,13 +3,18 @@ import { BsArrowRight, BsGithub, BsImages } from "react-icons/bs";
 import { gsap } from "../../lib/gsap";
 import { projects } from "./projectsData";
 import ProjectModal, { ProjectCover } from "./ProjectModal";
+import FeaturedProject from "./FeaturedProject";
 
 const MAX_CARD_TECH = 4;
+const featuredProjects = projects.filter((project) => project.featured);
+const otherProjects = projects.filter((project) => !project.featured);
 
 const ProjectsMain = () => {
   const sectionRef = useRef(null);
   const headerRef = useRef(null);
   const cardRefs = useRef([]);
+  const featuredRefs = useRef([]);
+  const gridRef = useRef(null);
   const triggerRef = useRef(null);
   const [openIndex, setOpenIndex] = useState(null);
 
@@ -29,6 +34,20 @@ const ProjectsMain = () => {
         );
       }
 
+      featuredRefs.current.filter(Boolean).forEach((block) => {
+        gsap.fromTo(
+          block,
+          { y: 40, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: "power3.out",
+            scrollTrigger: { trigger: block, start: "top 85%", once: true },
+          }
+        );
+      });
+
       const cards = cardRefs.current.filter(Boolean);
       if (cards.length) {
         gsap.fromTo(
@@ -40,7 +59,7 @@ const ProjectsMain = () => {
             stagger: 0.08,
             duration: 0.6,
             ease: "power3.out",
-            scrollTrigger: { trigger: sectionRef.current, start: "top 70%", once: true },
+            scrollTrigger: { trigger: gridRef.current, start: "top 85%", once: true },
           }
         );
       }
@@ -81,12 +100,35 @@ const ProjectsMain = () => {
           <h2 className="text-display font-display text-text-primary">Mes projets</h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-text-secondary md:text-base">
             Projets réalisés en stage, en freelance pour des clients en France et à
-            l&apos;université. Cliquez sur un projet pour voir tous les détails.
+            l&apos;université.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {projects.map((project, index) => {
+        <div className="mt-12 space-y-8 md:space-y-10">
+          {featuredProjects.map((project, index) => (
+            <FeaturedProject
+              key={project.name}
+              project={project}
+              reverse={index % 2 === 1}
+              ref={(element) => {
+                featuredRefs.current[index] = element;
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="mt-20 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+          <h3 className="font-display text-3xl text-text-primary md:text-4xl">Autres projets</h3>
+          <p className="text-sm text-text-secondary">
+            Cliquez sur un projet pour voir tous les détails.
+          </p>
+        </div>
+
+        <div
+          ref={gridRef}
+          className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"
+        >
+          {otherProjects.map((project, index) => {
             const cover = project.images[0];
             const extraTech = project.technologies.length - MAX_CARD_TECH;
 
@@ -182,7 +224,7 @@ const ProjectsMain = () => {
       </div>
 
       {openIndex !== null && (
-        <ProjectModal project={projects[openIndex]} onClose={closeProject} />
+        <ProjectModal project={otherProjects[openIndex]} onClose={closeProject} />
       )}
     </section>
   );

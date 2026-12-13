@@ -1,7 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { BsDownload } from "react-icons/bs";
 import { useDispatch, useSelector } from "react-redux";
 import { closeMenu, openMenu } from "../../state/menuSlice";
-import { gsap, ScrollTrigger } from "../../lib/gsap";
+import { gsap } from "../../lib/gsap";
 import { getLenis, scrollToSection } from "../../lib/scroll";
 import {
   availabilityLink,
@@ -22,7 +23,10 @@ const NavbarMain = () => {
   const closeButtonRef = useRef(null);
   const linkRefs = useRef([]);
   const menuTimelineRef = useRef(null);
-  const isHidden = useRef(false);
+  const linksRef = useRef(null);
+  const linkButtonRefs = useRef({});
+  const [activeSection, setActiveSection] = useState(null);
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, visible: false });
 
   useEffect(() => {
     if (!barRef.current) return undefined;
@@ -30,27 +34,73 @@ const NavbarMain = () => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         barRef.current,
-        { y: -100, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", delay: 0.1 }
+        { y: -24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, ease: "power3.out", delay: 0.1 }
       );
-
-      ScrollTrigger.create({
-        start: "top top",
-        end: 99999,
-        onUpdate: (self) => {
-          if (self.direction === 1 && !isHidden.current && self.scroll() > 300) {
-            gsap.to(barRef.current, { y: -100, duration: 0.4, ease: "power2.in" });
-            isHidden.current = true;
-          } else if (self.direction === -1 && isHidden.current) {
-            gsap.to(barRef.current, { y: 0, duration: 0.4, ease: "power2.out" });
-            isHidden.current = false;
-          }
-        },
-      });
     }, barRef);
 
     return () => ctx.revert();
   }, []);
+
+  // Track which section is under the top third of the screen.
+  useEffect(() => {
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const probe = window.innerHeight * 0.35;
+      let current = null;
+
+      navigationLinks.forEach(({ section }) => {
+        const element = document.getElementById(section);
+        if (!element) return;
+        const rect = element.getBoundingClientRect();
+        if (rect.top <= probe && rect.bottom > probe) current = section;
+      });
+
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atBottom) current = navigationLinks[navigationLinks.length - 1].section;
+
+      setActiveSection(current);
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("app:layout-updated", schedule);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("app:layout-updated", schedule);
+    };
+  }, []);
+
+  const measureIndicator = useCallback(() => {
+    const button = activeSection && linkButtonRefs.current[activeSection];
+    if (!button) {
+      setIndicator((previous) => ({ ...previous, visible: false }));
+      return;
+    }
+    setIndicator({ left: button.offsetLeft, width: button.offsetWidth, visible: true });
+  }, [activeSection]);
+
+  useLayoutEffect(() => {
+    measureIndicator();
+  }, [measureIndicator]);
+
+  useEffect(() => {
+    window.addEventListener("resize", measureIndicator);
+    document.fonts?.ready.then(measureIndicator);
+    return () => window.removeEventListener("resize", measureIndicator);
+  }, [measureIndicator]);
 
   useEffect(() => {
     if (!overlayRef.current || !panelRef.current) return undefined;
@@ -169,63 +219,90 @@ const NavbarMain = () => {
     <>
       <nav
         ref={barRef}
-        className="fixed left-0 top-0 z-[100] w-full px-6 md:px-10"
+        aria-label="Navigation principale"
+        className="fixed inset-x-0 top-0 z-[100] px-4 pt-3 md:px-6 md:pt-4"
         style={{ opacity: 0 }}
       >
-        <div className="theme-soft-panel max-container mt-4 flex items-center justify-between rounded-full px-4 py-4 md:px-6">
+        <div
+          className="theme-soft-panel mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full p-1.5 md:p-2"
+          style={{ boxShadow: "0 12px 32px -18px rgb(var(--shadow-rgb) / 0.35)" }}
+        >
           <button
             type="button"
             onClick={() => scrollToSection("hero", { offset: 0 })}
-            className="select-none"
+            className="flex select-none items-center gap-3 rounded-full pr-2"
             aria-label="Retour à l’accueil"
           >
-            <span className="font-display text-lg tracking-tight text-text-primary">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent font-display text-sm font-semibold tracking-tight text-white">
               RB
-              <span className="text-accent">.</span>
+            </span>
+            <span className="hidden text-sm font-semibold text-text-primary min-[380px]:block lg:hidden xl:block">
+              Ramy Bezriche
             </span>
           </button>
 
-          <div className="hidden items-center gap-8 lg:flex">
-            {navigationLinks.map((link) => (
-              <button
-                type="button"
-                key={link.section}
-                onClick={() =>
-                  scrollToSection(link.section, { offset: navigationOffset })
-                }
-                className="text-sm text-text-secondary transition-colors duration-300 hover-line hover:text-text-primary"
-              >
-                {link.label}
-              </button>
-            ))}
+          <div ref={linksRef} className="relative hidden items-center lg:flex">
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-0 rounded-full bg-accent/10 transition-[left,width,opacity] duration-300 ease-out motion-reduce:transition-none"
+              style={{
+                left: indicator.left,
+                width: indicator.width,
+                opacity: indicator.visible ? 1 : 0,
+              }}
+            />
+            {navigationLinks.map((link) => {
+              const isActive = activeSection === link.section;
+              return (
+                <button
+                  type="button"
+                  key={link.section}
+                  ref={(node) => {
+                    linkButtonRefs.current[link.section] = node;
+                  }}
+                  onClick={() =>
+                    scrollToSection(link.section, { offset: navigationOffset })
+                  }
+                  aria-current={isActive ? "location" : undefined}
+                  className={`relative z-10 rounded-full px-4 py-2 text-sm transition-colors duration-300 ${
+                    isActive
+                      ? "font-medium text-accent"
+                      : "text-text-secondary hover:text-text-primary"
+                  }`}
+                >
+                  {link.label}
+                </button>
+              );
+            })}
           </div>
 
-          <div className="flex items-center gap-4 md:gap-5">
+          <div className="flex items-center gap-2">
             <ThemeToggle />
 
             <a
               href={availabilityLink.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-2 border border-accent px-5 py-2.5 text-sm text-accent transition-all duration-300 hover:bg-accent hover:text-bg-primary lg:inline-flex"
+              className="hidden h-10 items-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-white transition-opacity duration-300 hover:opacity-90 lg:inline-flex"
             >
+              <BsDownload className="text-base" aria-hidden="true" />
               {availabilityLink.label}
             </a>
 
             <button
               type="button"
               onClick={handleToggleMenu}
-              className="inline-flex h-11 items-center gap-3 border border-border-medium bg-bg-elevated/80 px-4 backdrop-blur-sm transition-colors duration-300 hover:border-accent lg:hidden"
+              className="inline-flex h-10 items-center gap-3 rounded-full bg-accent pl-4 pr-3.5 text-white transition-opacity duration-300 hover:opacity-90 lg:hidden"
               aria-label="Ouvrir ou fermer le menu"
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
             >
-              <span className="text-[10px] uppercase tracking-[0.28em] text-text-secondary">
+              <span className="text-xs font-medium">
                 {menuOpen ? "Fermer" : "Menu"}
               </span>
-              <span className="relative block h-3 w-5">
+              <span className="relative block h-3 w-4">
                 <span
-                  className="absolute left-0 top-0 block h-[1.5px] w-full bg-text-primary transition-all duration-300"
+                  className="absolute left-0 top-0 block h-[1.5px] w-full bg-current transition-all duration-300"
                   style={{
                     transform: menuOpen
                       ? "translateY(5px) rotate(45deg)"
@@ -233,11 +310,11 @@ const NavbarMain = () => {
                   }}
                 />
                 <span
-                  className="absolute left-0 top-[5px] block h-[1.5px] w-full bg-text-primary transition-all duration-300"
+                  className="absolute left-0 top-[5px] block h-[1.5px] w-full bg-current transition-all duration-300"
                   style={{ opacity: menuOpen ? 0 : 1 }}
                 />
                 <span
-                  className="absolute left-0 top-[10px] block h-[1.5px] w-full bg-text-primary transition-all duration-300"
+                  className="absolute left-0 top-[10px] block h-[1.5px] w-full bg-current transition-all duration-300"
                   style={{
                     transform: menuOpen
                       ? "translateY(-5px) rotate(-45deg)"
@@ -261,7 +338,7 @@ const NavbarMain = () => {
           role="dialog"
           aria-modal="true"
           className="relative flex min-h-full w-full flex-col overflow-hidden px-6 pb-8 pt-5"
-          style={{ background: "var(--panel-gradient)" }}
+          style={{ background: "var(--panel-gradient), var(--bg-primary)" }}
         >
           <div
             className="absolute inset-0 opacity-[0.045]"
@@ -296,9 +373,8 @@ const NavbarMain = () => {
               className="select-none"
               aria-label="Retour à l’accueil"
             >
-              <span className="font-display text-lg tracking-tight text-text-primary">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent font-display text-sm font-semibold tracking-tight text-white">
                 RB
-                <span className="text-accent">.</span>
               </span>
             </button>
 
@@ -309,7 +385,7 @@ const NavbarMain = () => {
                 ref={closeButtonRef}
                 type="button"
                 onClick={() => dispatch(closeMenu())}
-                className="inline-flex h-11 items-center gap-3 border border-border-medium px-4 text-sm text-text-primary transition-colors duration-300 hover:border-accent"
+                className="inline-flex h-10 items-center gap-3 rounded-full border border-border-medium px-4 text-sm text-text-primary transition-colors duration-300 hover:border-accent"
               >
                 Fermer
                 <span className="relative block h-3 w-3">
@@ -333,17 +409,22 @@ const NavbarMain = () => {
                   <button
                     type="button"
                     onClick={() => handleMobileNavigation(link.section)}
+                    aria-current={activeSection === link.section ? "location" : undefined}
                     className="group flex w-full items-center justify-between gap-5 py-5 text-left"
                   >
                     <div className="flex items-baseline gap-4">
                       <span className="font-code text-[11px] text-text-tertiary">
                         {link.num}
                       </span>
-                      <span className="font-display text-[clamp(2.25rem,9vw,4.6rem)] leading-none tracking-[-0.04em] text-text-primary transition-colors duration-300 group-hover:text-accent">
+                      <span
+                        className={`font-display text-[clamp(1.75rem,8vw,4.6rem)] leading-none tracking-[-0.04em] transition-colors duration-300 group-hover:text-accent ${
+                          activeSection === link.section ? "text-accent" : "text-text-primary"
+                        }`}
+                      >
                         {link.label}
                       </span>
                     </div>
-                    <span className="font-code text-xs text-text-tertiary transition-transform duration-300 group-hover:translate-x-1 group-hover:text-text-primary">
+                    <span className="shrink-0 font-code text-xs text-text-tertiary transition-transform duration-300 group-hover:translate-x-1 group-hover:text-text-primary">
                       -&gt;
                     </span>
                   </button>
@@ -356,7 +437,7 @@ const NavbarMain = () => {
             ref={utilityRef}
             className="relative z-10 border-t border-border-subtle pt-5"
           >
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="font-code text-[10px] uppercase tracking-[0.26em] text-text-tertiary">
                   Candidat à un master en France
@@ -370,10 +451,10 @@ const NavbarMain = () => {
                 href={availabilityLink.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 self-start border border-accent px-5 py-3 text-sm text-accent transition-all duration-300 hover:bg-accent hover:text-bg-primary"
+                className="inline-flex items-center gap-2 self-start whitespace-nowrap rounded-full bg-accent px-5 py-3 text-sm font-medium text-white transition-opacity duration-300 hover:opacity-90"
               >
+                <BsDownload className="text-base" aria-hidden="true" />
                 {availabilityLink.label}
-                <span className="h-[1px] w-5 bg-current" />
               </a>
             </div>
           </div>
